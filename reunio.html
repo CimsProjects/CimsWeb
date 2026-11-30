@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ca" data-marca="cims">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIMS · Primera reunió gratuïta</title>
+<link rel="icon" href="cims-icona.svg" type="image/svg+xml">
+<meta name="description" content="Demaneu una primera reunió gratuïta amb CIMS: marqueu què us interessa i us escrivim per trobar un dia.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=DM+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="estil.css">
+<link rel="stylesheet" href="efectes.css">
+<link rel="stylesheet" href="cims.css">
+<link rel="stylesheet" href="interactiu.css">
+<script>try{var t=localStorage.getItem('bocins-tema')}catch(e){}document.documentElement.dataset.tema=t==='clar'||t==='fosc'?t:matchMedia('(prefers-color-scheme: light)').matches?'clar':'fosc';document.documentElement.dataset.interactiu=''</script>
+<script>try{var g=JSON.parse(localStorage.getItem('cims-gustos')||'null');if(g)for(var k in g)document.documentElement.setAttribute('data-g-'+k,g[k])}catch(e){}</script>
+<script>addEventListener('pagereveal',function(e){var v=e.viewTransition,a=window.navigation&&navigation.activation;if(!v||!a||!a.from)return;var o=function(u){u=new URL(u).pathname;return/consultoria/.test(u)?1:/reunio/.test(u)?1.5:/marti/.test(u)?2:/pol\.html/.test(u)?3:/avis-legal/.test(u)?4:0};v.types.add(o(a.entry.url)<o(a.from.url)?'enrere':'endavant')})</script>
+<script type="module" src="efectes/comuns.js"></script>
+<script type="module" src="efectes/interactiu.js"></script>
+<script src="config.js"></script>
+<script type="module" src="reunio.js"></script>
+</head>
+<body>
+<a class="salt" href="#contingut">Salta al contingut</a>
+<header class="barra">
+  <a class="marca" href="./" aria-label="CIMS, inici"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><rect class="mk-bg" width="100" height="100" rx="22"/><path class="mk-c" d="M 74.51 29.43 A 32 32 0 1 0 74.51 70.57" fill="none" stroke-width="10" stroke-linecap="round"/><polygon class="mk-a" points="31.44,63.12 46.16,36.88 60.88,63.12" stroke-width="1.5" stroke-linejoin="round"/><polygon class="mk-f" points="44.88,63.12 57.04,42.64 68.56,63.12" stroke-width="2.5" stroke-linejoin="round"/></svg>CIMS</a>
+  <nav id="menu" aria-label="Seccions">
+    <a href="./">Inici</a>
+    <a href="consultoria.html">Consultoria</a>
+  </nav>
+  <div class="accions">
+    <span class="gustos-rapid-caixa">
+      <button class="icona gustos-rapid" id="gustos-rapid" type="button" aria-haspopup="dialog" aria-label="No t'agrada aquesta web? Adapta-la als teus gustos" aria-describedby="gustos-bafarada">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 8.5l2.5 1.2M16.5 8.5L14 9.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="11.6" r="1.1" fill="currentColor"/><circle cx="15" cy="11.6" r="1.1" fill="currentColor"/><path d="M8.5 16.5q3.5-2.6 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <span class="gustos-bafarada" id="gustos-bafarada" role="tooltip"><b>No t'agrada aquesta web?</b> Clica i fes-la a la teva manera.</span>
+    </span>
+    <div class="desplegable" id="tema">
+      <button class="icona" type="button" title="Tema de colors" aria-haspopup="true" aria-expanded="false" aria-controls="tema-menu" aria-label="Tema de colors">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+      </button>
+      <ul id="tema-menu" role="menu" aria-label="Tema de colors">
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-tema="auto">Automàtic</button></li>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-tema="clar">Clar</button></li>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-tema="fosc">Fosc</button></li>
+      </ul>
+    </div>
+    <button class="icona obre-menu" id="obre-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Obre el menú">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="contingut">
+  <section class="wrap cap">
+    <h1>La primera reunió és gratuïta</h1>
+    <div>
+      <p class="lede">Marqueu què us interessa i us escrivim per trobar un dia. A la reunió fem una pluja d'idees amb vosaltres, sense compromís.</p>
+    </div>
+  </section>
+
+  <section class="wrap reunio" aria-labelledby="formulari">
+    <h2 id="formulari" class="amagat">Formulari per demanar la reunió</h2>
+    <form id="reunio" novalidate>
+      <fieldset class="reunio-pas" id="serveis-pas" aria-describedby="serveis-ajuda serveis-error">
+        <legend><span class="num">1</span>Què us interessa?</legend>
+        <p class="ajuda" id="serveis-ajuda">Marqueu-ne tantes com vulgueu.</p>
+        <div class="opcions">
+        <label class="opcio"><input type="checkbox" name="serveis" value="web"><span class="nom">Una web amb IA</span><span class="desc">Fer la vostra web amb eines d'intel·ligència artificial: triem les eines amb vosaltres i revisem el que en surt.</span></label>
+        <label class="opcio"><input type="checkbox" name="serveis" value="app"><span class="nom">Una app amb IA</span><span class="desc">Fer la vostra app amb eines d'intel·ligència artificial, ben feta i segura.</span></label>
+        <label class="opcio"><input type="checkbox" name="serveis" value="automatitzacions"><span class="nom">Automatitzacions</span><span class="desc">Que les feines repetitives les faci l'ordinador: ordenar informació, preparar documents o passar dades d'un lloc a un altre.</span></label>
+        <label class="opcio"><input type="checkbox" name="serveis" value="ia-segura"><span class="nom">IA segura</span><span class="desc">Fer servir la IA sense posar en risc les vostres dades ni les dels vostres clients.</span></label>
+        <label class="opcio"><input type="checkbox" name="serveis" value="cursets"><span class="nom">Cursets d'IA</span><span class="desc">Cursets pràctics per a la vostra empresa. Proposem una hora a la setmana.</span></label>
+        <label class="opcio"><input type="checkbox" name="serveis" value="assessorament"><span class="nom">Assessorament</span><span class="desc">Aclarir què necessiteu abans de programar res.</span></label>
+        <label class="opcio"><input type="checkbox" name="serveis" value="manteniment"><span class="nom">Manteniment</span><span class="desc">Mantenir una app o una web que ja teniu o que fem junts.</span></label>
+        <label class="opcio"><input type="checkbox" name="serveis" value="altres"><span class="nom">Una altra cosa</span><span class="desc">No ho tenim clar o és una altra cosa. Ens ho expliqueu a la reunió.</span></label>
+        </div>
+        <p class="error" id="serveis-error" role="alert" hidden>Marqueu almenys una opció.</p>
+      </fieldset>
+
+      <fieldset class="reunio-pas">
+        <legend><span class="num">2</span>Qui sou?</legend>
+        <div class="fila">
+          <label>Nom i cognoms <input name="nom" required maxlength="120" autocomplete="name"></label>
+          <label><span>Empresa <small>(opcional)</small></span><input name="empresa" maxlength="120" autocomplete="organization"></label>
+        </div>
+        <div class="fila">
+          <label>Correu electrònic <input name="correu" type="email" required maxlength="200" autocomplete="email"></label>
+          <label><span>Telèfon <small>(opcional)</small></span><input name="telefon" type="tel" maxlength="30" autocomplete="tel"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="reunio-pas">
+        <legend><span class="num">3</span>Com voleu fer la reunió?</legend>
+        <div class="opcions curtes">
+          <label class="opcio"><input type="radio" name="format" value="en-linia" checked><span class="nom">En línia</span></label>
+          <label class="opcio"><input type="radio" name="format" value="presencial"><span class="nom">Presencial</span></label>
+          <label class="opcio"><input type="radio" name="format" value="tant-me-fa"><span class="nom">Tant ens fa</span></label>
+        </div>
+        <p class="ajuda">Som a l'Anoia i ens movem per tot Catalunya i Andorra. Segons on sigui, el desplaçament pot tenir un suplement.</p>
+        <label><span>Expliqueu-nos una mica què voleu fer <small>(opcional)</small></span><textarea name="missatge" maxlength="2000" rows="5"></textarea></label>
+      </fieldset>
+
+      <div class="reunio-envia">
+        <label class="casella"><input type="checkbox" name="consentiment" required>
+          <span>Accepto que CIMS desi aquestes dades només per respondre'm i organitzar la reunió. No es comparteixen amb ningú i es poden esborrar demanant-ho. Més informació a l'<a href="avis-legal.html#privacitat">avís legal i privacitat</a>.</span>
+        </label>
+        <button class="bt" type="submit">Demana la reunió</button>
+        <p class="missatge" id="msg-reunio" role="status"></p>
+      </div>
+    </form>
+    <div class="reunio-fet" id="reunio-fet" tabindex="-1" hidden>
+      <h2>Rebut!</h2>
+      <p>Gràcies. Us escrivim aviat per trobar un dia per a la reunió.</p>
+      <div class="accions"><a class="bt sec" href="consultoria.html">Torna a la consultoria</a></div>
+    </div>
+  </section>
+</main>
+<button class="amunt" id="amunt" type="button" title="Torna amunt" aria-label="Torna amunt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<footer class="peu">
+  <div class="wrap">
+    <p class="gran">Fem cim<span>.</span></p>
+    <ul><li><a href="./">Inici</a></li><li><a href="consultoria.html">Consultoria</a></li><li><a href="avis-legal.html">Avís legal i privacitat</a></li></ul>
+    <p class="credit">Estudi de creació digital de Catalunya.</p>
+  </div>
+</footer>
+</body>
+</html>
